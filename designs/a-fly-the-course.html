@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antrobus Golf Club: A, Fly the Course (direction) (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0D2219;--deep:#123326;--turf:#1C4A36;--chalk:#F1F4EE;--mist:#A9BBB1;--line:#2A5341;--gold:#E8B425;--red:#C8312C;--blue:#1F4FA3;--yel:#D9D23C}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--night);color:var(--chalk);font:400 1.0625rem/1.55 Barlow,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1;margin:0;letter-spacing:.005em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:6px;font:600 1.05rem/1 Barlow,sans-serif;text-decoration:none;white-space:nowrap;transition:transform .15s ease,background .15s ease;cursor:pointer;border:0}
+.btn:active{transform:translateY(1px)}
+.btn.gold{background:var(--gold);color:var(--night)}
+.btn.gold:hover{background:#F3C43C}
+.btn.line{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.line:hover{box-shadow:inset 0 0 0 2px var(--gold)}
+.note{font-size:.82rem;color:var(--mist);margin:10px 0 0}
+.note::before{content:"Note: ";font-weight:600}
+
+/* header */
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:40px;flex:none}
+.brand b{font:700 1.35rem/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.brand small{display:block;font:500 .78rem/1.2 Barlow,sans-serif;color:var(--mist);letter-spacing:.02em}
+nav{display:flex;gap:26px;font-weight:500}
+nav a{text-decoration:none;color:var(--mist)}
+nav a:hover{color:var(--chalk)}
+
+/* hero: the player */
+.hero{padding:34px 0 28px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5vw,4.6rem);text-transform:uppercase;letter-spacing:-.005em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{margin:16px 0 22px;color:#CFDAD3;max-width:36ch;font-size:1.12rem}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.screen{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.screen img.poster{width:100%;height:100%!important;object-fit:cover;transition:opacity .25s ease}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;background:rgba(13,34,25,.72);border:2px solid var(--gold);display:grid;place-items:center;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.play:hover{background:rgba(13,34,25,.9);transform:translate(-50%,-50%) scale(1.05)}
+.play svg{width:30px;height:30px;margin-left:5px;fill:var(--gold)}
+.card{position:absolute;left:16px;bottom:16px;width:min(300px,62%);font-family:"Barlow Condensed",sans-serif;font-weight:600;border-radius:4px;overflow:hidden;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.card .t{background:#F4F5F2;color:#1A1A1A;padding:7px 12px;font-size:1.15rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .r{display:flex;justify-content:space-between;padding:4px 12px;font-size:1.02rem;color:#1A1A1A}
+.card .r.w{background:#E3E6E1}.card .r.y{background:var(--yel)}.card .r.rd{background:var(--red);color:#fff}
+.card .r span:first-child{opacity:.8}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.bar .now{font:600 1.05rem/1.2 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mist)}
+.bar .now b{color:var(--chalk)}
+.bar .now span{display:none}
+.step{display:flex;gap:8px}
+.step button{width:46px;height:46px;border-radius:6px;background:var(--deep);border:1px solid var(--line);cursor:pointer;display:grid;place-items:center}
+.step button:hover{border-color:var(--gold)}
+.step svg{width:18px;height:18px;stroke:var(--chalk);fill:none;stroke-width:2.2}
+
+/* hole rail */
+.rail{padding:8px 0 40px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.rail li button{all:unset;cursor:pointer;display:block;width:100%;border-radius:6px;overflow:hidden;background:var(--deep);outline-offset:3px}
+.rail li button:focus-visible{outline:2px solid var(--gold)}
+.rail img{aspect-ratio:16/9;width:100%;object-fit:cover;opacity:.78;transition:opacity .2s}
+.rail li button:hover img,.rail li button[aria-current="true"] img{opacity:1}
+.rail .lab{padding:7px 9px 9px;font:600 .95rem/1.15 "Barlow Condensed",sans-serif}
+.rail .lab i{font-style:normal;color:var(--gold);margin-right:6px}
+.rail .lab span{display:block;color:var(--mist);font-size:.82rem;font-weight:500}
+.rail li button[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--gold)}
+.half{font:600 .95rem/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mist);margin:0 0 10px}
+
+/* numbers */
+.nums{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.nums .wrap>div{padding:26px 0 24px}
+.nums .wrap>div+div{border-left:1px solid var(--line);padding-left:28px}
+.nums b{display:block;font:700 clamp(2.4rem,4vw,3.4rem)/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.nums span{color:var(--mist)}
+
+/* visitors */
+.visit{padding:72px 0}
+.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.visit h2,.soc h2,.house h2,.join h2{font-size:clamp(2.1rem,3.6vw,3.1rem);text-transform:uppercase}
+.visit p{color:#CFDAD3;max-width:46ch}
+.fees{background:var(--chalk);color:var(--night);border-radius:10px;overflow:hidden}
+.fees .row{display:flex;justify-content:space-between;align-items:baseline;padding:18px 24px;border-bottom:1px solid #D9DFD8}
+.fees .row b{font:700 2.2rem/1 "Barlow Condensed",sans-serif}
+.fees .row span{font-weight:600}
+.fees .foot{padding:16px 24px 20px;background:#E4E9E2;font-size:.95rem}
+.fees .foot a{font-weight:600}
+.fees .note{color:#4D5C53}
+
+/* societies band */
+.soc{position:relative;min-height:520px;display:flex;align-items:flex-end;overflow:hidden}
+.soc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.soc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,34,25,0) 25%,rgba(13,34,25,.92) 82%)}
+.soc .wrap{position:relative;z-index:1;padding-bottom:48px;width:100%}
+.soc ol{list-style:none;margin:20px 0 22px;padding:0;display:flex;gap:12px;flex-wrap:wrap}
+.soc li{background:rgba(241,244,238,.12);border:1px solid rgba(241,244,238,.25);border-radius:999px;padding:9px 16px;font-weight:500;backdrop-filter:blur(6px)}
+.soc li b{color:var(--gold);font-weight:600;margin-right:6px}
+
+/* clubhouse and practice */
+.house{padding:76px 0}
+.house .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;margin-top:28px}
+.house dl{margin:0;align-content:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 34px}
+.house dt{font:700 1.4rem/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:0 0 6px}
+.house dd{margin:0;color:#CFDAD3}
+.house figure{margin:0}
+.house figure img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.house figcaption{font-size:.85rem;color:var(--mist);margin-top:8px}
+
+/* join and find */
+.join{background:var(--deep);padding:64px 0}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.join p{color:#CFDAD3;max-width:48ch}
+.find address{font-style:normal;font-size:1.2rem;line-height:1.5;margin:0 0 14px}
+.find a.tel{font:700 2.2rem/1 "Barlow Condensed",sans-serif;color:var(--gold);text-decoration:none;display:inline-block;margin:0 0 14px}
+
+footer{padding:30px 0 44px;color:var(--mist);font-size:.92rem;border-top:1px solid var(--line)}
+footer p{margin:0 0 8px;max-width:96ch}
+
+@media (max-width:1100px){
+  .rail ol{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .visit .wrap,.join .wrap,.house .grid{grid-template-columns:1fr;gap:32px}
+  .nums .wrap{grid-template-columns:1fr 1fr}
+  .nums .wrap>div:nth-child(3){border-left:0;padding-left:0}
+  .nums .wrap>div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  header .wrap{height:64px}
+  .brand small{display:none}
+  header .btn{min-height:42px;padding:0 14px;font-size:.95rem}
+  .hero{padding:18px 0 14px}
+  .hero h1{font-size:2.35rem}
+  .hero p.sub{margin:10px 0 14px;font-size:1rem}
+  .hero .cta .btn{flex:1 1 auto}
+  .play{width:64px;height:64px}
+  .play svg{width:24px;height:24px}
+  .card{left:8px;bottom:8px;width:auto;max-width:80%}
+  .card .t{font-size:.95rem;padding:5px 9px}
+  .card .r{display:none}
+  .bar .now span{display:block;font-size:.9rem;letter-spacing:.02em;text-transform:none;margin-top:3px}
+  .rail ol{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:8px}
+  .rail li{flex:0 0 42%;scroll-snap-align:start}
+  .nums .wrap>div{padding:18px 0}
+  .nums .wrap>div+div{padding-left:16px}
+  .house dl{grid-template-columns:1fr}
+  .soc{min-height:560px}
+  .find a.tel{font-size:1.9rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div style="background:#17201B;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:9px 20px;position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:2147483000"><span style="display:inline-flex;align-items:center;gap:8px"><svg style="height:12px;width:auto;color:#fff" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg> Design idea by Pete Owen Design. Not the live Antrobus Golf Club website.</span><a href="../index.html" style="color:#fff;font-weight:700">Back to the start</a></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Antrobus Golf Club, home">
+      <!-- placeholder for the club's crest: blue and gold lozenges with a red centre, from the shield the members know -->
+      <svg viewBox="0 0 34 40" aria-hidden="true"><defs><pattern id="lz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#1F4FA3"/><rect width="4" height="4" fill="#E8B425"/><rect x="4" y="4" width="4" height="4" fill="#E8B425"/></pattern></defs><path d="M2 2h30v18c0 10-7 15.5-15 18C9 35.5 2 30 2 20z" fill="url(#lz)" stroke="#E8B425" stroke-width="1.6"/><path d="M13.5 2h7v35.4c-1.2.4-2.3.6-3.5.6s-2.3-.2-3.5-.6z" fill="#C8312C"/></svg>
+      <span><b>Antrobus Golf Club</b><small>Foggs Lane, Antrobus, Cheshire</small></span>
+    </a>
+    <nav aria-label="Main"><a href="#course">The course</a><a href="#visitors">Visitors</a><a href="#societies">Societies</a><a href="#clubhouse">Clubhouse</a><a href="#join">Membership</a></nav>
+    <a class="btn gold" href="tel:01925730900">Book a tee time</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="course">
+  <div class="wrap">
+    <div>
+      <h1>Fly all <em>eighteen</em> before you play them.</h1>
+      <p class="sub">A drone film of every hole at Antrobus, with par and yardage from every tee.</p>
+      <div class="cta">
+        <a class="btn gold" href="tel:01925730900">Book a tee time</a>
+        <button class="btn line" type="button" data-start>Watch the 1st</button>
+      </div>
+    </div>
+    <div>
+      <div class="screen" data-screen>
+        <img class="poster" data-poster src="https://i.ytimg.com/vi/tbV91uS4O_c/maxres3.jpg" alt="Drone view along the 1st fairway, Twin Oaks" width="1280" height="720">
+        <button class="play" type="button" data-play aria-label="Play the flyover of hole 1, Twin Oaks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></button>
+        <div class="card" data-card aria-live="polite"></div>
+      </div>
+      <div class="bar">
+        <p class="now" data-now>Hole <b>1</b> of 18</p>
+        <div class="step"><button type="button" data-prev aria-label="Previous hole"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-next aria-label="Next hole"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rail" aria-label="Choose a hole">
+  <div class="wrap">
+    <p class="half">Out 35, in 36. Tap a hole to fly it.</p>
+    <ol data-rail></ol>
+  </div>
+</section>
+
+<section class="nums" aria-label="The course in numbers">
+  <div class="wrap">
+    <div><b>71</b><span>par from the men's tees</span></div>
+    <div><b>6,168</b><span>yards from the whites</span></div>
+    <div><b>18</b><span>holes, every one with a name</span></div>
+    <div><b>10</b><span>covered bays on the driving range</span></div>
+  </div>
+</section>
+
+<section class="visit" id="visitors">
+  <div class="wrap">
+    <div>
+      <h2>Visitors welcome</h2>
+      <p>Parkland, water on many holes and small, firm greens, laid out on old Cheshire farmland in 1993 by the late Mike Slater. Watch the hole you are worried about, then ring the pro shop to book.</p>
+      <p class="note">Course description paraphrased from the club's own course overview.</p>
+    </div>
+    <div class="fees">
+      <div class="row"><span>Weekdays, 18 holes</span><b>£27.50</b></div>
+      <div class="row"><span>Sundays, 18 holes</span><b>£30</b></div>
+      <div class="row"><span>Nine holes, after noon</span><b>£20</b></div>
+      <div class="foot">Winter rates to March. From April: £37.50 weekdays, £45 weekends, twilight £27.50 after 5.30pm. Book with the pro shop on <a href="tel:01925730900">01925 730900</a>.
+        <p class="note">Read from the club's own website on 23 Nov 2026.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soc" id="societies">
+  <img src="https://i.ytimg.com/vi/9tob5jO7SNQ/maxres3.jpg" alt="Drone view over the 18th green towards the clubhouse terrace and pond" loading="lazy" width="1280" height="720">
+  <div class="wrap">
+    <h2>Bring your society</h2>
+    <ol>
+      <li><b>Arrive</b>Bacon butty and a coffee</li>
+      <li><b>Play</b>Twin Oaks to The Waterhole</li>
+      <li><b>Finish</b>Back to the clubhouse terrace</li>
+    </ol>
+    <a class="btn gold" href="tel:01925730890">Plan a society day</a>
+    <p class="note">From £25 a head on winter weekdays, for twelve or more. The bacon butty welcome comes from a Cheshire Golf report of a visiting society.</p>
+  </div>
+</section>
+
+<section class="house" id="clubhouse">
+  <div class="wrap">
+    <h2>The 19th, and the range</h2>
+    <div class="grid">
+      <dl>
+        <div><dt>The bar</dt><dd>A changing cask ale, often from Dunham Massey, and the sport on the screens.</dd></div>
+        <div><dt>Food</dt><dd>Run by Dave and Sylvia of Little Leigh Catering, from breakfast on. Open to non-members too.</dd></div>
+        <div><dt>Open</dt><dd>From 10.30am Monday, Tuesday, Thursday and Friday, 10am Saturday, 9am Sunday. Closed Wednesday.</dd></div>
+        <div><dt>Driving range</dt><dd>Ten covered bays, a practice bunker and a putting green by the clubhouse.</dd></div>
+        <div><dt>Snooker room</dt><dd>For when the weather wins.</dd></div>
+      </dl>
+      <figure>
+        <img src="https://i.ytimg.com/vi/h1dQnF5Ufy8/maxres3.jpg" alt="The 8th, Watkins' Folly, a short par 3 over water" loading="lazy" width="1280" height="720">
+        <figcaption>The 8th, Watkins' Folly. A 122 yard par 3, played over the pond.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Clubhouse hours are the club's own; closing times vary with the light and the weather. Cask ale and snooker are from CAMRA and Hole19 listings.</p>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
+    <div>
+      <h2>Join the club</h2>
+      <p>Every membership is seven days. Full adult £1,165 a year, or £415 then ten payments of £75. Seniors £1,065, ages 25 to 28 £820, 19 to 24 £660, students £455, juniors from £125. Talk to Amy, the club secretary.</p>
+      <a class="btn line" href="tel:01925730890">Ask about membership</a>
+      <p class="note">2026 to 2027 fees, including VAT and the England Golf levy. Read from the club's own website on 23 Nov 2026.</p>
+    </div>
+    <div class="find">
+      <a class="tel" href="tel:01925730890">01925 730890</a>
+      <address>Antrobus Golf Club<br>Foggs Lane, Antrobus<br>Northwich, Cheshire CW9 6JQ</address>
+      <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Antrobus+Golf+Club+CW9+6JQ">Directions</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Antrobus Golf Club, Foggs Lane, Antrobus, Northwich, Cheshire CW9 6JQ. Telephone 01925 730890.</p>
+    <p>Design idea by Pete Owen Design. The flyover films, hole names, pars and yardages are the club's own, from its YouTube channel, and play from YouTube's privacy-enhanced player only when pressed. Address, phone numbers, green fees, membership, clubhouse hours and range details are from the club's own website; cask ale and snooker are from CAMRA and Hole19 listings. Headlines and short descriptions are proposed copy. The shield in the header is a placeholder for the club's crest.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var H=[["tbV91uS4O_c","Twin Oaks",5,492,476,421,10,10,8],["ZFtoGlF3FCw","Merryfall",3,164,164,143,18,18,18],["u6q0UAREE3Q","Cobbler's Gorse",4,363,329,306,8,8,4],["lwt1g74kyAw","Patience",3,207,191,145,14,14,14],["H87u30S4uwg","Between the Thickets",5,522,500,407,4,4,6],["yHLTiNnZN6s","Arley Straight",4,397,381,278,2,2,12],["xwpG_EG6gvQ","Cheshire View",4,393,379,379,6,6,2],["h1dQnF5Ufy8","Watkins' Folly",3,122,108,76,16,16,16],["TFfsOx98wEo","Ramblers Walk",4,318,287,250,12,12,10],["3yE5J9mtw7c","Anglers' Trap",4,374,357,307,1,1,1],["pzfJaejBguQ","The Range",3,167,153,167,17,17,17],["AGFU1p1Er6c","The Pitts",4,359,286,286,3,3,7],["-vlGgg8kvYU","Founders",4,419,387,411,5,5,15],["jHfXITm8qlk","Tinkler's Field",3,198,168,146,15,15,13],["XzxVdWz6T6c","Octopus",5,477,465,408,13,13,3],["FJlNFdNpfy0","Shutterduck Meadow",5,496,486,404,9,9,5],["K_bl53rEol4","Horseshoe",4,368,332,326,11,11,11],["9tob5jO7SNQ","The Waterhole",4,332,315,262,7,7,9]];
+  var q=function(s){return document.querySelector(s)};
+  var screen=q("[data-screen]"),poster=q("[data-poster]"),card=q("[data-card]"),now=q("[data-now]"),playBtn=q("[data-play]"),rail=q("[data-rail]");
+  var cur=0;
+  H.forEach(function(h,i){
+    var li=document.createElement("li");
+    li.innerHTML='<button type="button" aria-label="Hole '+(i+1)+', '+h[1]+', par '+h[2]+'"><img src="https://i.ytimg.com/vi/'+h[0]+'/mq3.jpg" alt="" loading="lazy" width="320" height="180"><div class="lab"><i>'+(i+1)+'</i>'+h[1]+'<span>Par '+h[2]+', '+h[3]+' yards</span></div></button>';
+    li.firstChild.addEventListener("click",function(){show(i,true)});
+    rail.appendChild(li);
+  });
+  function stop(){var f=screen.querySelector("iframe");if(f)f.remove();poster.hidden=false;playBtn.hidden=false;card.hidden=false}
+  function show(i,scroll){
+    stop();cur=(i+18)%18;var h=H[cur];
+    poster.src="https://i.ytimg.com/vi/"+h[0]+"/maxres3.jpg";
+    poster.alt="Drone view of hole "+(cur+1)+", "+h[1];
+    playBtn.setAttribute("aria-label","Play the flyover of hole "+(cur+1)+", "+h[1]);
+    card.innerHTML='<div class="t">'+(cur+1)+' - Par '+(h[2])+' - '+h[1]+'</div><div class="r w"><span>White, S.I. '+h[6]+'</span><span>'+h[3]+'</span></div><div class="r y"><span>Yellow, S.I. '+h[7]+'</span><span>'+h[4]+'</span></div><div class="r rd"><span>Red, S.I. '+h[8]+'</span><span>'+h[5]+'</span></div>';
+    now.innerHTML="Hole <b>"+(cur+1)+"</b> of 18<span>Par "+h[2]+". "+h[3]+" white, "+h[4]+" yellow, "+h[5]+" red</span>";
+    rail.querySelectorAll("button").forEach(function(b,k){b.setAttribute("aria-current",k===cur?"true":"false")});
+    if(scroll&&window.innerWidth<981)screen.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }
+  function play(){
+    var h=H[cur],f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/"+h[0]+"?autoplay=1&rel=0&playsinline=1&modestbranding=1";
+    f.title="Flyover of hole "+(cur+1)+", "+h[1];
+    f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;
+    poster.hidden=true;playBtn.hidden=true;card.hidden=true;screen.appendChild(f);
+  }
+  playBtn.addEventListener("click",play);
+  q("[data-start]").addEventListener("click",function(){show(0,false);screen.scrollIntoView({block:"center"});play()});
+  q("[data-prev]").addEventListener("click",function(){show(cur-1)});
+  q("[data-next]").addEventListener("click",function(){show(cur+1)});
+  show(0);
+})();
+</script>
+</body>
+</html>

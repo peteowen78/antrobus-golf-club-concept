@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Antrobus Golf Club: D, First Light (direction) (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1F2B33;--soft:#5D6870;--pale:#F4F4F0;--line:#E2E3DD;--red:#C8312C;--gold:#E8B425;--blue:#1F4FA3;--night:#0F1A14}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:300 1.0625rem/1.7 Jost,system-ui,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+section[id]{scroll-margin-top:84px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-weight:300;line-height:1.15;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(1.9rem,3.2vw,2.6rem)}
+.eyebrow{display:block;font:500 .8rem/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:1px solid #CFD1CA;background:#fff;color:var(--ink);font:500 .86rem/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:border-color .2s,background .2s}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn.solid{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.solid:hover{background:#000}
+.stack{display:grid;gap:12px;max-width:320px;margin-top:30px}
+.note{font-size:.8rem;line-height:1.5;color:var(--soft);margin:14px 0 0}
+.note::before{content:"Note: ";font-weight:500}
+
+/* top bar over the film */
+.bar{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s,box-shadow .35s}
+.bar .wrap{display:flex;align-items:flex-start;justify-content:space-between;padding-top:26px;padding-bottom:18px;max-width:none;padding-left:clamp(20px,5vw,72px);padding-right:clamp(20px,5vw,72px)}
+.crest{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#fff;transition:color .35s}
+.crest svg{width:46px;height:54px}
+.crest span{font:500 .78rem/1.15 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.links{display:flex;align-items:center;gap:30px}
+.links a{font:500 .8rem/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-decoration:none;opacity:.92;transition:color .35s}
+.links a:hover{opacity:1}
+.menu-btn{display:flex;align-items:center;gap:14px;height:46px;padding:0 20px;border:0;background:rgba(15,26,20,.55);color:#fff;font:500 .8rem/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
+.menu-btn i{display:grid;gap:5px}
+.menu-btn i b{display:block;width:22px;height:1.5px;background:currentColor}
+.bar.solid{background:#fff;box-shadow:0 1px 0 var(--line)}
+.bar.solid .crest,.bar.solid .links a{color:var(--ink)}
+.bar.solid .crest svg{width:34px;height:40px}
+.bar.solid .wrap{padding-top:14px;padding-bottom:12px}
+.bar.solid .crest{flex-direction:row;gap:12px}
+.bar.solid .crest span{text-align:left}
+
+/* hero film */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--night);color:#fff}
+.film,.poster{position:absolute;inset:0}
+.poster{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transform-origin:30% 70%;transition:opacity 1.2s ease}
+.film iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100%;min-width:177.78vh;transform:translate(-56%,-44%) scale(1.6);border:0;pointer-events:none}
+.hero.playing .poster{opacity:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.hero .say{position:absolute;z-index:2;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(40px,9vh,96px);max-width:640px}
+.hero .say small{display:block;font:500 .8rem/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(2rem,4.2vw,3.3rem);font-weight:300;line-height:1.18}
+.hero .caption{position:absolute;z-index:2;right:clamp(20px,5vw,72px);bottom:clamp(40px,9vh,96px);display:flex;align-items:center;gap:14px;font:400 .82rem/1.3 Jost,sans-serif;letter-spacing:.04em;text-align:right}
+.hero .caption button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;display:grid;place-items:center;flex:none}
+.hero .caption button:hover{background:rgba(255,255,255,.14)}
+.hero .caption svg{width:14px;height:14px;fill:currentColor}
+
+/* menu overlay */
+.menu{position:fixed;inset:0;z-index:40;background:var(--night);color:#fff;display:grid;grid-template-columns:1.2fr 1fr;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.menu.open{opacity:1;visibility:visible;transition:opacity .35s}
+.menu nav{align-self:center;padding:0 clamp(24px,7vw,110px)}
+.menu nav a{display:block;font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:300;line-height:1.5;text-decoration:none;opacity:.86}
+.menu nav a:hover{opacity:1;color:var(--gold)}
+.menu aside{background:url("https://i.ytimg.com/vi/h1dQnF5Ufy8/maxres3.jpg") center/cover;position:relative}
+.menu aside p{position:absolute;left:32px;bottom:28px;right:32px;margin:0;font-size:.9rem;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.menu .close{position:absolute;top:26px;right:clamp(20px,5vw,72px);z-index:2}
+.menu .meta{margin-top:40px;font-size:.95rem;opacity:.8;line-height:1.8}
+.menu .meta a{font-size:inherit;display:inline;line-height:inherit}
+
+/* intro statement */
+.intro{padding:clamp(80px,12vw,150px) 0 clamp(60px,9vw,110px);text-align:center}
+.intro p{max-width:760px;margin:0 auto;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.6;color:#3A464E}
+
+/* split rows */
+.split{padding:0 0 clamp(80px,10vw,130px)}
+.split .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,6vw,90px);align-items:center}
+.split.flip .wrap{grid-template-columns:1.25fr 1fr}
+.split.flip figure{order:-1}
+.split h2{margin-bottom:22px}
+.split p{color:var(--soft);margin:0 0 14px}
+.split strong{font-weight:500;color:var(--ink)}
+.split figure{margin:0;position:relative}
+.split figure img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-radius:4px}
+.split figcaption{font-size:.85rem;color:var(--soft);margin-top:12px}
+
+/* fees */
+.fees{border-top:1px solid var(--line)}
+.fees .row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fees .row b{font-weight:500;color:var(--ink);white-space:nowrap}
+
+/* numbers */
+.nums{background:var(--pale);padding:clamp(56px,7vw,84px) 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.nums b{display:block;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:300;line-height:1;color:var(--ink)}
+.nums span{display:block;margin-top:12px;font:500 .75rem/1.4 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+
+/* hole strip */
+.holes{padding:clamp(80px,10vw,130px) 0}
+.holes header{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.holes header p{margin:0;color:var(--soft);max-width:420px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;list-style:none;margin:0;padding-left:0}
+.strip li{scroll-snap-align:start}
+.strip a{display:block;text-decoration:none}
+.strip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px;transition:opacity .2s}
+.strip a:hover img{opacity:.86}
+.strip b{display:block;margin-top:12px;font-weight:500}
+.strip span{font-size:.88rem;color:var(--soft)}
+
+/* closing band */
+.band{position:relative;min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.6))}
+.band .wrap{position:relative;z-index:1;width:100%;padding-bottom:64px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.band h2{max-width:560px}
+.band .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.band .btn:hover{background:#fff;color:var(--ink)}
+
+/* find */
+.find{padding:clamp(80px,10vw,120px) 0}
+.find .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.find h3{font:500 .8rem/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.find p,.find address{margin:0;font-style:normal;color:var(--soft)}
+.find a.tel{display:block;font-size:1.6rem;font-weight:300;color:var(--ink);text-decoration:none;margin-bottom:6px}
+
+footer{background:var(--night);color:#C9CFC9;padding:44px 0;font-size:.86rem;line-height:1.6}
+footer p{margin:0 0 10px;max-width:900px}
+
+@media (max-width:1180px){.hero .caption span{display:none}}
+@media (max-width:980px){
+  .links a{display:none}
+  .split .wrap,.split.flip .wrap{grid-template-columns:1fr}
+  .split.flip figure{order:0}
+  .nums .wrap{grid-template-columns:repeat(2,1fr);row-gap:44px}
+  .find .wrap{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  .menu aside{display:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .hero .caption span{display:none}
+  .hero .say{bottom:110px}
+  .hero .caption{bottom:40px;left:20px;right:auto}
+  .holes header{display:block}
+  .holes header p{margin-top:14px}
+  .crest svg{width:38px;height:45px}
+  .menu-btn span{display:none}
+  .band{min-height:460px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div style="background:#17201B;color:#fff;font:500 14px/1.4 system-ui,sans-serif;padding:9px 20px;position:relative;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;z-index:2147483000"><span style="display:inline-flex;align-items:center;gap:8px"><svg style="height:12px;width:auto;color:#fff" viewBox="0 0 487.5 208.5" role="img" aria-label="Pete Owen Design logo"><path fill="currentColor" d="M487.5,10.6h-41.2v15.5c-15.3-10.6-33.9-16.8-53.8-16.8-30.1,0-57,14.1-74.4,36-17.4-21.9-44.3-36-74.4-36s-57,14.1-74.4,36c-17.4-21.9-44.3-36-74.4-36C44.8,9.4,3.8,48,0,96.9h-.3v100.3h41.2v-14.5c15.3,10.6,33.9,16.8,53.8,16.8,30.1,0,57-14.1,74.4-36,17.4,21.9,44.3,36,74.4,36s57-14.1,74.4-36c17.4,21.9,44.3,36,74.4,36,52.4,0,95.1-42.6,95.1-95.1s0-1.3,0-1.9h0V10.6h0ZM94.6,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM243.5,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8ZM392.4,158.2c-29.7,0-53.8-24.2-53.8-53.8s24.2-53.8,53.8-53.8,53.8,24.2,53.8,53.8-24.2,53.8-53.8,53.8Z"/></svg> Design idea by Pete Owen Design. Not the live Antrobus Golf Club website.</span><a href="../index.html" style="color:#fff;font-weight:700">Back to the start</a></div>
+
+<div class="bar" data-bar>
+  <div class="wrap">
+    <a class="crest" href="#top" aria-label="Antrobus Golf Club, home">
+      <!-- placeholder for the club's crest: blue and gold lozenges with a red centre, from the shield the members know -->
+      <svg viewBox="0 0 34 40" aria-hidden="true"><defs><pattern id="lz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#1F4FA3"/><rect width="4" height="4" fill="#E8B425"/><rect x="4" y="4" width="4" height="4" fill="#E8B425"/></pattern></defs><path d="M2 2h30v18c0 10-7 15.5-15 18C9 35.5 2 30 2 20z" fill="url(#lz)" stroke="#E8B425" stroke-width="1.6"/><path d="M13.5 2h7v35.4c-1.2.4-2.3.6-3.5.6s-2.3-.2-3.5-.6z" fill="#C8312C"/></svg>
+      <span>Antrobus<br>Golf Club</span>
+    </a>
+    <div class="links">
+      <a href="tel:01925730900">Book a tee time</a>
+      <a href="#visitors">Green fees</a>
+      <button class="menu-btn" type="button" data-open aria-expanded="false" aria-controls="menu"><span>Menu</span><i><b></b><b></b><b></b></i></button>
+    </div>
+  </div>
+</div>
+
+<div class="menu" id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="menu-btn close" type="button" data-close><span>Close</span><i><b style="transform:translateY(6.5px) rotate(45deg)"></b><b style="opacity:0"></b><b style="transform:translateY(-6.5px) rotate(-45deg)"></b></i></button>
+  <nav aria-label="Main">
+    <a href="#course" data-go>The course</a>
+    <a href="#holes" data-go>Hole by hole</a>
+    <a href="#visitors" data-go>Visitors and green fees</a>
+    <a href="#societies" data-go>Societies</a>
+    <a href="#clubhouse" data-go>Clubhouse and range</a>
+    <a href="#join" data-go>Membership</a>
+    <a href="#find" data-go>Find us</a>
+    <p class="meta">Pro shop <a href="tel:01925730900">01925 730900</a><br>Club office <a href="tel:01925730890">01925 730890</a><br>Foggs Lane, Antrobus, Cheshire CW9 6JQ</p>
+  </nav>
+  <aside><p>The 8th, Watkins' Folly. A 122 yard par 3 over the pond.</p></aside>
+</div>
+
+<main id="top">
+<section class="hero" data-hero>
+  <img class="poster" src="https://i.ytimg.com/vi/9tob5jO7SNQ/maxres3.jpg" alt="Drone view over the 18th, The Waterhole, towards the clubhouse" width="1280" height="720">
+  <div class="film" data-film></div>
+  <div class="say">
+    <small>Antrobus Golf Club</small>
+    <h1>Parkland golf in the Cheshire countryside, and a proper clubhouse at the end of it.</h1>
+  </div>
+  <div class="caption"><span>The 18th, The Waterhole<br>Par 4, 332 yards</span><button type="button" data-toggle aria-label="Pause the film"><svg viewBox="0 0 24 24" aria-hidden="true" data-icon><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <p>Eighteen named holes on old Cheshire farmland, laid out in 1993. Visitors, societies and new members are welcome, seven days a week.</p>
+  </div>
+</section>
+
+<section class="split" id="course">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">The course</span>
+      <h2>Twin Oaks to<br>The Waterhole</h2>
+      <p>Parkland, water on many holes and small, firm greens, designed by the late Mike Slater. <strong>Par 71, 6,168 yards from the whites.</strong></p>
+      <p>Every hole has a name, from Watkins' Folly over the pond to Octopus and The Pitts, and every one has its own film from the air.</p>
+      <div class="stack">
+        <a class="btn" href="#holes">Hole by hole</a>
+        <a class="btn" href="https://www.youtube.com/watch?v=tbV91uS4O_c">Fly the 1st</a>
+      </div>
+      <p class="note">Course description paraphrased from the club's own course overview.</p>
+    </div>
+    <figure>
+      <img src="https://i.ytimg.com/vi/tbV91uS4O_c/maxres3.jpg" alt="Drone view along the 1st fairway, Twin Oaks" loading="lazy" width="1280" height="720">
+      <figcaption>The 1st, Twin Oaks. Par 5, 492 yards.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="nums" aria-label="The course in numbers">
+  <div class="wrap">
+    <div><b>71</b><span>Par</span></div>
+    <div><b>6,168</b><span>Yards from the whites</span></div>
+    <div><b>18</b><span>Holes, every one named</span></div>
+    <div><b>10</b><span>Covered range bays</span></div>
+  </div>
+</section>
+
+<section class="holes" id="holes">
+  <div class="wrap">
+    <header>
+      <div><span class="eyebrow">Hole by hole</span><h2>Fly it before you play it</h2></div>
+      <p>The club's own drone film of every hole. Swipe along, and tap one to watch.</p>
+    </header>
+    <ol class="strip" data-strip></ol>
+  </div>
+</section>
+
+<section class="split flip" id="visitors">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Visitors</span>
+      <h2>Green fees</h2>
+      <div class="fees">
+        <div class="row"><span>Weekdays, 18 holes</span><b>£27.50</b></div>
+        <div class="row"><span>Sundays, 18 holes</span><b>£30</b></div>
+        <div class="row"><span>Nine holes, after noon</span><b>£20</b></div>
+      </div>
+      <p style="margin-top:18px">Winter rates to March. From April, £37.50 weekdays, £45 weekends, and twilight £27.50 after 5.30pm.</p>
+      <div class="stack"><a class="btn solid" href="tel:01925730900">Book with the pro shop</a></div>
+      <p class="note">Read from the club's own website on 23 Nov 2026.</p>
+    </div>
+    <figure>
+      <img src="https://i.ytimg.com/vi/h1dQnF5Ufy8/maxres3.jpg" alt="The 8th, Watkins' Folly, a short par 3 over water" loading="lazy" width="1280" height="720">
+      <figcaption>The 8th, Watkins' Folly. A 122 yard par 3, played over the pond.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="split" id="societies">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Societies</span>
+      <h2>A day out for<br>twelve or more</h2>
+      <p>Arrive to a bacon butty and a coffee, play the eighteen, and finish on the clubhouse terrace above the 18th green.</p>
+      <p><strong>From £25 a head on winter weekdays.</strong></p>
+      <div class="stack"><a class="btn" href="tel:01925730890">Plan a society day</a></div>
+      <p class="note">The bacon butty welcome comes from a Cheshire Golf report of a visiting society.</p>
+    </div>
+    <figure>
+      <img src="https://i.ytimg.com/vi/FJlNFdNpfy0/maxres3.jpg" alt="Drone view of the 16th, Shutterduck Meadow, and its lily pond" loading="lazy" width="1280" height="720">
+      <figcaption>The 16th, Shutterduck Meadow. Par 5, 496 yards.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="split flip" id="clubhouse">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">The 19th</span>
+      <h2>Clubhouse and range</h2>
+      <p>Food by Dave and Sylvia of Little Leigh Catering, from breakfast on, and open to non-members too. A changing cask ale at the bar.</p>
+      <p>Open from 10.30am Monday, Tuesday, Thursday and Friday, 10am Saturday and 9am Sunday. Closed Wednesday.</p>
+      <p>Ten covered range bays, a practice bunker and a putting green by the clubhouse.</p>
+      <p class="note">Clubhouse hours are the club's own; closing times vary with the light and the weather. Cask ale is from CAMRA listings.</p>
+    </div>
+    <figure>
+      <img src="https://i.ytimg.com/vi/9tob5jO7SNQ/maxres3.jpg" alt="The clubhouse and terrace beyond the 18th green" loading="lazy" width="1280" height="720">
+      <figcaption>The clubhouse, from above the 18th.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="join">
+  <img src="https://i.ytimg.com/vi/XzxVdWz6T6c/maxres3.jpg" alt="Drone view of the 15th, Octopus" loading="lazy" width="1280" height="720">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="color:#fff">Membership</span>
+      <h2>Seven days a week, from £1,165 a year</h2>
+      <p style="margin:14px 0 0;max-width:560px">Or £415 then ten payments of £75. Juniors from £125, and over 55s can join the Monday seniors section. Talk to Amy, the club secretary.</p>
+    </div>
+    <a class="btn" href="tel:01925730890">Ask about membership</a>
+  </div>
+</section>
+
+<section class="find" id="find">
+  <div class="wrap">
+    <div><h3>Pro shop and tee times</h3><a class="tel" href="tel:01925730900">01925 730900</a><p>Open every day</p></div>
+    <div><h3>Club office</h3><a class="tel" href="tel:01925730890">01925 730890</a><p>Amy Dunlop, club secretary</p></div>
+    <div><h3>Find us</h3><address>Foggs Lane, Antrobus<br>Northwich, Cheshire CW9 6JQ</address><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Antrobus+Golf+Club+CW9+6JQ">Directions</a></p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Antrobus Golf Club, Foggs Lane, Antrobus, Northwich, Cheshire CW9 6JQ. Telephone 01925 730890.</p>
+    <p>Design idea by Pete Owen Design. The film behind the homepage is the club's own flyover of the 18th, from its YouTube channel, used as a placeholder; the finished site would play its own looping clip. Hole names, pars and yardages are the club's own. Address, phone numbers, green fees, membership, clubhouse hours and range details are from the club's own website; cask ale is from CAMRA listings. Headlines and short descriptions are proposed copy. The shield is a placeholder for the club's crest.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var q=function(s){return document.querySelector(s)};
+  var H=[["tbV91uS4O_c","Twin Oaks",5,492],["ZFtoGlF3FCw","Merryfall",3,164],["u6q0UAREE3Q","Cobbler's Gorse",4,363],["lwt1g74kyAw","Patience",3,207],["H87u30S4uwg","Between the Thickets",5,522],["yHLTiNnZN6s","Arley Straight",4,397],["xwpG_EG6gvQ","Cheshire View",4,393],["h1dQnF5Ufy8","Watkins' Folly",3,122],["TFfsOx98wEo","Ramblers Walk",4,318],["3yE5J9mtw7c","Anglers' Trap",4,374],["pzfJaejBguQ","The Range",3,167],["AGFU1p1Er6c","The Pitts",4,359],["-vlGgg8kvYU","Founders",4,419],["jHfXITm8qlk","Tinkler's Field",3,198],["XzxVdWz6T6c","Octopus",5,477],["FJlNFdNpfy0","Shutterduck Meadow",5,496],["K_bl53rEol4","Horseshoe",4,368],["9tob5jO7SNQ","The Waterhole",4,332]];
+  var strip=q("[data-strip]");
+  H.forEach(function(h,i){
+    var li=document.createElement("li");
+    li.innerHTML='<a href="https://www.youtube.com/watch?v='+h[0]+'"><img src="https://i.ytimg.com/vi/'+h[0]+'/mq3.jpg" alt="" loading="lazy" width="320" height="180"><b>'+(i+1)+'. '+h[1]+'</b><span>Par '+h[2]+', '+h[3]+' yards</span></a>';
+    strip.appendChild(li);
+  });
+
+  /* background film: the 18th, muted and looping, from YouTube's privacy-enhanced player */
+  var hero=q("[data-hero]"),film=q("[data-film]"),toggle=q("[data-toggle]"),icon=q("[data-icon]"),f=null,playing=false;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ID="9tob5jO7SNQ";
+  function send(cmd){if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:"command",func:cmd,args:[]}),"*")}
+  function setIcon(){icon.innerHTML=playing?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4l13 8-13 8z"/>';toggle.setAttribute("aria-label",playing?"Pause the film":"Play the film")}
+  function start(){
+    f=document.createElement("iframe");
+    f.src="https://www.youtube-nocookie.com/embed/"+ID+"?autoplay=1&mute=1&loop=1&playlist="+ID+"&controls=0&disablekb=1&modestbranding=1&rel=0&iv_load_policy=3&playsinline=1&enablejsapi=1";
+    f.title="Flyover of the 18th, The Waterhole";f.tabIndex=-1;f.setAttribute("aria-hidden","true");
+    f.allow="autoplay; encrypted-media";
+    f.addEventListener("load",function(){setTimeout(function(){hero.classList.add("playing")},2600)});
+    film.appendChild(f);playing=true;setIcon();
+  }
+  toggle.addEventListener("click",function(){
+    if(!f){start();return}
+    playing=!playing;send(playing?"playVideo":"pauseVideo");hero.classList.toggle("playing",playing);setIcon();
+  });
+  /* YouTube will not play inside a page opened straight from a folder, so keep the still there */
+  if(location.protocol==="file:"){toggle.hidden=true}
+  else if(reduce){playing=false;setIcon()}else start();
+
+  /* bar turns solid once past the film */
+  var bar=q("[data-bar]");
+  /* if a strip sits above the bar (the concept notice on the sent copy), start the bar just below it */
+  var above=bar.previousElementSibling;
+  function onScroll(){
+    var off=above?above.offsetHeight:0;
+    bar.style.top=Math.max(0,off-window.scrollY)+"px";
+    bar.classList.toggle("solid",window.scrollY>hero.offsetTop+hero.offsetHeight-90);
+  }
+  addEventListener("resize",onScroll);
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+  /* menu */
+  var menu=q("[data-menu]"),open=q("[data-open]");
+  function setMenu(on){menu.classList.toggle("open",on);open.setAttribute("aria-expanded",on);document.body.style.overflow=on?"hidden":"";if(on)q("[data-close]").focus();else open.focus()}
+  open.addEventListener("click",function(){setMenu(true)});
+  q("[data-close]").addEventListener("click",function(){setMenu(false)});
+  menu.querySelectorAll("[data-go]").forEach(function(a){a.addEventListener("click",function(){menu.classList.remove("open");document.body.style.overflow="";open.setAttribute("aria-expanded","false")})});
+  addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open"))setMenu(false)});
+})();
+</script>
+</body>
+</html>
